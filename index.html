@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Klussen</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Klussen">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1f2a30">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f0,#121314);--card:light-dark(#ffffff,#1d1f21);--ink:light-dark(#17191b,#f1efea);--mut:light-dark(#5d6166,#a7abb0);--line:light-dark(#e3dfd7,#2e3134);--head:#1f2a30;--acc:#f26b1d;--acc2:light-dark(#fde3d1,#4a2610);--ok:light-dark(#1f8a4c,#5fd08e);--bad:light-dark(#c62828,#ff8a80)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,-apple-system,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--head);color:#f4f1ea;padding:calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 16px) 18px calc(env(safe-area-inset-left) + 16px);position:sticky;top:0;z-index:5}
+header .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+header img{width:44px;height:44px;border-radius:11px;flex:none}
+header h1{font-size:28px;line-height:1.05;font-weight:800;margin:0;flex:1;overflow-wrap:anywhere}
+.hb{background:none;border:1.5px solid #ffffff55;color:#f4f1ea;border-radius:10px;min-height:44px;min-width:44px;padding:0 12px;font-weight:600}
+#sync{max-width:760px;margin:6px auto 0;font-size:13px;color:#c9ccd0}
+main{max-width:760px;margin:0 auto;padding:16px calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 60px) calc(env(safe-area-inset-left) + 16px)}
+.banner{background:var(--acc2);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:15px}
+.periods{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left}
+.pc b{display:block;font-size:19px;font-weight:800}
+.pc small{color:var(--mut);font-size:14px}
+.bar{height:10px;border-radius:5px;background:var(--line);margin:12px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+h2{font-size:20px;font-weight:800;margin:26px 0 10px}
+.menu{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.mb{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-weight:600;text-align:left;min-height:56px}
+.mb span{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.mb.add{background:var(--acc);color:#fff;border-color:var(--acc)}
+.mb.add span{color:#fff}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin-bottom:10px;text-align:left;min-height:56px}
+.grp b{font-size:17px}
+.grp small{color:var(--mut);font-size:14px;white-space:nowrap}
+.gh{font-size:15px;font-weight:800;margin:20px 0 8px;display:flex;justify-content:space-between;gap:8px;color:var(--mut)}
+.task{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.task.done{opacity:.6}
+.task.done .tt{text-decoration:line-through}
+.ck{flex:none;width:32px;height:32px;border-radius:8px;border:2px solid var(--mut);background:none;display:grid;place-items:center;font-weight:800;margin:1px 0}
+.ck[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.tb{flex:1;background:none;border:0;padding:0;text-align:left;min-height:34px}
+.tt{font-weight:600;display:block}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:13px;border-radius:999px;padding:2px 9px;background:var(--bg);border:1px solid var(--line);color:var(--mut)}
+.tag.p{background:var(--acc2);border-color:transparent;color:var(--ink)}
+.empty{color:var(--mut);padding:20px 0}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font-size:16px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:44px;font-weight:400;width:100%}
+.row2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border-radius:10px;min-height:46px;padding:0 18px;font-weight:700;border:1.5px solid var(--line);background:var(--card)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.del{color:var(--bad);border-color:var(--bad);margin-left:auto}
+.err{color:var(--bad);font-size:14px}
+.note{font-size:13px;color:var(--mut)}
+.confirm{background:var(--acc2);border-radius:12px;padding:12px;display:grid;gap:10px}
+</style>
+</head>
+<body>
+<header><div class="in"><button class="hb" id="back" hidden aria-label="Terug">←</button><img src="apple-touch-icon.png" alt=""><h1 id="title">Klussen</h1><button class="hb" id="refresh" aria-label="Vernieuwen">↻</button></div><div id="sync">Laden…</div></header>
+<main>
+<div id="msg"></div>
+<div id="view"></div>
+</main>
+<script>
+{
+const PRIOS=["Vóór oudejaar","Einde kerstvakantie","Januari"];
+const TIJD=["1u","2u","Halve dag","Hele dag"],H={"1u":1,"2u":2,"Halve dag":4,"Hele dag":8};
+const SOORT=["Opruimen","Zaagwerk en plinten","Kast- en meubelwerk","Elektriciteit en verlichting","Sanitair","Kitten en voegen","Ophangen en deco"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let cfg=store.get("klussen-cfg");
+let tasks=store.get("klussen-cache")||[];
+let busy=false,stack=[{v:cfg?"home":"setup"}];
+
+function setSync(t){$("sync").textContent=t}
+function banner(t){$("msg").innerHTML=t?`<div class="banner">${esc(t)}</div>`:""}
+function stamp(){return new Date().toLocaleTimeString("nl-BE",{hour:"2-digit",minute:"2-digit"})}
+
+async function api(body){
+  if(!cfg)throw new Error("Nog niet gekoppeld");
+  let r;
+  if(body){r=await fetch(cfg.url,{method:"POST",body:JSON.stringify({...body,key:cfg.key})})}
+  else{r=await fetch(cfg.url+(cfg.url.includes("?")?"&":"?")+"key="+encodeURIComponent(cfg.key),{cache:"no-store"})}
+  if(!r.ok)throw new Error("De Google Sheet antwoordde met fout "+r.status);
+  const j=await r.json().catch(()=>{throw new Error("Onverwacht antwoord. Klopt het adres van je web-app?")});
+  if(Array.isArray(j.tasks)){tasks=j.tasks;store.set("klussen-cache",tasks)}
+  if(!j.ok)throw new Error(j.error||"Onbekende fout");
+  return j;
+}
+async function load(quiet){
+  if(!cfg)return;
+  if(!quiet)setSync("Vernieuwen…");
+  try{await api();banner("");setSync("Bijgewerkt om "+stamp())}
+  catch(e){setSync(tasks.length?"Offline · laatst bewaarde lijst":"Niet geladen");banner(e.message)}
+  render();
+}
+async function save(body){
+  if(busy)return false;busy=true;setSync("Bewaren…");
+  try{await api(body);banner("");setSync("Bewaard om "+stamp());return true}
+  catch(e){banner("Bewaren lukte niet: "+e.message);setSync("Niet bewaard");return false}
+  finally{busy=false;render()}
+}
+const find=id=>tasks.find(t=>t.id===id);
+const hours=l=>l.reduce((s,t)=>s+(H[t.tijd]||0),0);
+const prog=l=>{const d=l.filter(t=>t.klaar);return{d:d.length,n:l.length,hl:hours(l)-hours(d)}};
+const dagKey=t=>t.dag||("Nog te plannen · "+(t.prio||"zonder prioriteit"));
+const byFn=by=>by==="dag"?dagKey:by==="ruimte"?t=>t.ruimte||"Zonder ruimte":t=>t.soort||"Zonder soort";
+function groupBy(l,fn){const m=new Map();for(const t of l){const k=fn(t);if(!m.has(k))m.set(k,[]);m.get(k).push(t)}return m}
+
+function go(v){stack.push(v);render();scrollTo(0,0)}
+function back(){if(stack.length>1)stack.pop();render();scrollTo(0,0)}
+$("back").onclick=back;
+$("refresh").onclick=()=>load();
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&cfg&&!busy)load(true)});
+
+function taskHtml(t){
+  return `<div class="task${t.klaar?" done":""}"><button class="ck" data-ck="${esc(t.id)}" aria-pressed="${!!t.klaar}" aria-label="Klaar: ${esc(t.klus)}">${t.klaar?"✓":""}</button><button class="tb" data-open="${esc(t.id)}"><span class="tt">${esc(t.klus)}</span><span class="tags"><span class="tag">${esc(t.ruimte||"–")}</span><span class="tag">${esc(t.tijd||"?")}</span>${t.dag?`<span class="tag p">${esc(t.dag)}</span>`:""}${t.opm?`<span class="tag">✎ ${esc(t.opm)}</span>`:""}</span></button></div>`;
+}
+
+function render(){
+  const v=stack[stack.length-1],el=$("view");
+  $("back").hidden=stack.length<2;
+  $("refresh").hidden=v.v==="setup";
+  if(v.v==="setup"){
+    $("title").textContent="Koppelen";
+    el.innerHTML=`<form id="sf">
+      <p style="margin:0">Koppel de app aan je Google Sheet. Je vindt beide gegevens in het Apps Script.</p>
+      <label>Adres van de web-app<input id="su" type="url" required placeholder="https://script.google.com/macros/s/…/exec" value="${esc(cfg?.url)}"></label>
+      <label>Sleutel<input id="sk" required autocomplete="off" placeholder="Het geheim woord uit het script" value="${esc(cfg?.key)}"></label>
+      <span class="err" id="se"></span>
+      <div class="acts"><button class="btn pri" type="submit">Koppelen</button>${cfg?'<button class="btn" type="button" id="sx">Annuleren</button>':""}</div>
+    </form>`;
+    if($("sx"))$("sx").onclick=back;
+    $("sf").onsubmit=async e=>{
+      e.preventDefault();
+      const url=$("su").value.trim(),key=$("sk").value.trim();
+      if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)){$("se").textContent="Dit lijkt geen adres van een Google Apps Script-web-app.";return}
+      const old=cfg;cfg={url,key};$("se").textContent="Verbinden…";
+      try{await api();store.set("klussen-cfg",cfg);stack=[{v:"home"}];banner("");setSync("Gekoppeld om "+stamp());render()}
+      catch(err){cfg=old;$("se").textContent="Koppelen lukte niet: "+err.message}
+    };
+    return;
+  }
+  if(v.v==="home"){
+    $("title").textContent="Klussen";
+    const all=prog(tasks),extra=tasks.filter(t=>!PRIOS.includes(t.prio));
+    el.innerHTML=`<div class="periods">${PRIOS.map(p=>{const g=prog(tasks.filter(t=>t.prio===p));return`<button class="pc" data-prio="${esc(p)}"><b>${esc(p)}</b><small>${g.d} van ${g.n} klaar · nog ± ${g.hl} u</small><div class="bar"><i style="width:${g.n?Math.round(g.d/g.n*100):0}%"></i></div></button>`}).join("")}</div>
+    <p class="note">${all.d} van ${all.n} klussen klaar · nog ± ${all.hl} u werk${extra.length?` · ${extra.length} zonder prioriteit`:""}</p>
+    <h2>Bekijk per</h2>
+    <div class="menu">
+      <button class="mb" data-by="dag">Dag<span>Je planning, dag per dag</span></button>
+      <button class="mb" data-by="ruimte">Ruimte<span>Badkamer, keuken, …</span></button>
+      <button class="mb" data-by="soort">Soort werk<span>Zagen, kitten, …</span></button>
+      <button class="mb" data-by="open">Nog te doen<span>Alles wat niet klaar is</span></button>
+      <button class="mb add" data-add>+ Klus toevoegen<span>Komt meteen in de Google Sheet</span></button>
+    </div>
+    <p class="note" style="margin-top:28px"><button class="btn" id="cfgb" type="button">Koppeling wijzigen</button></p>`;
+    $("cfgb").onclick=()=>go({v:"setup"});
+  }else if(v.v==="by"){
+    $("title").textContent={dag:"Per dag",ruimte:"Per ruimte",soort:"Per soort werk"}[v.by];
+    const m=groupBy(tasks,byFn(v.by));
+    el.innerHTML=[...m].map(([k,l])=>{const g=prog(l);return`<button class="grp" data-grp="${esc(k)}"><b>${esc(k)}</b><small>${g.d}/${g.n} · ± ${g.hl} u</small></button>`}).join("")||`<p class="empty">Nog geen klussen.</p>`;
+  }else if(v.v==="list"){
+    $("title").textContent=v.label;
+    const l=tasks.filter(v.f);
+    if(v.split){const m=groupBy(l,v.split);el.innerHTML=[...m].map(([k,ll])=>`<div class="gh"><span>${esc(k)}</span><span>± ${hours(ll.filter(t=>!t.klaar))} u</span></div>${ll.map(taskHtml).join("")}`).join("")||`<p class="empty">Niets meer te doen hier.</p>`}
+    else el.innerHTML=l.map(taskHtml).join("")||`<p class="empty">Niets meer te doen hier.</p>`;
+  }else if(v.v==="edit"){
+    const t=v.id?find(v.id):null,isNew=!v.id;
+    if(!isNew&&!t){stack.pop();return render()}
+    $("title").textContent=isNew?"Nieuwe klus":"Klus";
+    const opt=(arr,cur)=>`<option value=""${cur?"":" selected"}>–</option>`+arr.concat(cur&&!arr.includes(cur)?[cur]:[]).map(o=>`<option${o===cur?" selected":""}>${esc(o)}</option>`).join("");
+    const days=[...new Set(tasks.map(x=>x.dag).filter(Boolean))],rooms=[...new Set(tasks.map(x=>x.ruimte).filter(Boolean))];
+    el.innerHTML=`<form id="f">
+      <label>Klus<input id="fk" value="${esc(t?.klus)}" placeholder="Plinten plaatsen"></label>
+      <div class="row2"><label>Ruimte<input id="fr" list="rooms" value="${esc(t?.ruimte)}" placeholder="Badkamer"></label>
+      <label>Soort werk<select id="fs">${opt(SOORT,t?.soort)}</select></label></div>
+      <div class="row2"><label>Prioriteit<select id="fp">${opt(PRIOS,t?.prio)}</select></label>
+      <label>Tijd<select id="ft">${opt(TIJD,t?.tijd)}</select></label></div>
+      <label>Dag<input id="fd" list="days" value="${esc(t?.dag)}" placeholder="Za 26/12"></label>
+      <label>Opmerking<textarea id="fo" rows="2">${esc(t?.opm)}</textarea></label>
+      ${isNew?"":`<label style="display:flex;align-items:center;gap:10px"><input type="checkbox" id="fc" ${t.klaar?"checked":""} style="width:26px;min-height:26px"> Klaar</label>`}
+      <span class="err" id="fe"></span>
+      <div class="acts"><button class="btn pri" type="submit">${isNew?"Toevoegen":"Bewaren"}</button><button class="btn" type="button" id="fx">Annuleren</button>${isNew?"":'<button class="btn del" type="button" id="fdel">Verwijderen</button>'}</div>
+      <div id="cf"></div>
+      <datalist id="days">${days.map(d=>`<option value="${esc(d)}">`).join("")}</datalist>
+      <datalist id="rooms">${rooms.map(d=>`<option value="${esc(d)}">`).join("")}</datalist>
+    </form>`;
+    $("fk").oninput=()=>$("fe").textContent="";
+    $("fx").onclick=back;
+    if($("fdel"))$("fdel").onclick=()=>{
+      $("cf").innerHTML=`<div class="confirm"><span>“${esc(t.klus)}” definitief verwijderen uit de Google Sheet?</span><div class="acts"><button class="btn del" type="button" id="cy" style="margin-left:0">Ja, verwijderen</button><button class="btn" type="button" id="cn">Nee</button></div></div>`;
+      $("cn").onclick=()=>$("cf").innerHTML="";
+      $("cy").onclick=async()=>{if(await save({action:"delete",id:v.id})){stack.pop();render()}};
+    };
+    $("f").onsubmit=async e=>{
+      e.preventDefault();
+      const fields={klus:$("fk").value.trim(),ruimte:$("fr").value.trim(),soort:$("fs").value,prio:$("fp").value,tijd:$("ft").value,dag:$("fd").value.trim(),opm:$("fo").value.trim()};
+      if(!fields.klus){$("fe").textContent="Geef de klus een naam.";return}
+      if(!isNew)fields.klaar=$("fc").checked;
+      const ok=await save(isNew?{action:"add",fields}:{action:"update",id:v.id,fields});
+      if(ok){stack.pop();render()}
+    };
+    return;
+  }
+  bind();
+}
+function bind(){
+  document.querySelectorAll("[data-prio]").forEach(b=>b.onclick=()=>{const p=b.dataset.prio;go({v:"list",label:p,f:t=>t.prio===p,split:dagKey})});
+  document.querySelectorAll("[data-by]").forEach(b=>b.onclick=()=>{const by=b.dataset.by;by==="open"?go({v:"list",label:"Nog te doen",f:t=>!t.klaar,split:dagKey}):go({v:"by",by})});
+  document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>go({v:"edit"}));
+  document.querySelectorAll("[data-grp]").forEach(b=>b.onclick=()=>{const cur=stack[stack.length-1],k=b.dataset.grp,fn=byFn(cur.by);go({v:"list",label:k,f:t=>fn(t)===k,split:cur.by==="dag"?null:dagKey})});
+  document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>go({v:"edit",id:b.dataset.open}));
+  document.querySelectorAll("[data-ck]").forEach(b=>b.onclick=async()=>{
+    if(busy)return;const t=find(b.dataset.ck);if(!t)return;
+    const nv=!t.klaar;t.klaar=nv;render();
+    if(!await save({action:"update",id:t.id,fields:{klaar:nv}})){const x=find(t.id);if(x)x.klaar=!nv;render()}
+  });
+}
+
+render();
+if(cfg)load();else setSync("Nog niet gekoppeld");
+}
+</script>
+</body>
+</html>
